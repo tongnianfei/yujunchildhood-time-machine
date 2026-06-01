@@ -1,0 +1,587 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 背景装饰 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.game-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* 屏幕切换 */
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+/* 开场界面 */
+.intro-content {
+    text-align: center;
+    padding-top: 60px;
+}
+
+.terminal {
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 0 40px rgba(0, 255, 0, 0.2),
+        0 0 80px rgba(0, 255, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #1a1a1a, #2d2d2d);
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.terminal-dot.red { 
+    background: #ff5f56; 
+    color: #ff5f56;
+}
+.terminal-dot.yellow { 
+    background: #ffbd2e; 
+    color: #ffbd2e;
+}
+.terminal-dot.green { 
+    background: #27c93f; 
+    color: #27c93f;
+}
+
+.terminal-title {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    margin-left: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.terminal-body {
+    padding: 25px;
+    min-height: 220px;
+}
+
+.typing-text {
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 2;
+    text-align: left;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.cursor {
+    animation: blink 1s infinite;
+    color: #00ff00;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 8px 25px rgba(255, 107, 107, 0.4),
+        0 0 0 0 rgba(255, 107, 107, 0.4);
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4); }
+    50% { box-shadow: 0 8px 35px rgba(255, 107, 107, 0.6); }
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(255, 107, 107, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 导航栏 */
+.nav-bar {
+    margin-bottom: 20px;
+}
+
+.nav-progress {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #ffff00, #ff6b6b);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.progress-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* 游戏内容区 */
+.game-content {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.station-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.station-icon {
+    font-size: 32px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.station-title {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff6b6b, #ffbd2e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 对话框 */
+.dialog-box {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-left: 4px solid #ff6b6b;
+    position: relative;
+    overflow: hidden;
+}
+
+.dialog-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+}
+
+.dialog-content {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* 选项容器 */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.option-btn:hover {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: #ff6b6b;
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
+}
+
+.option-btn:active {
+    transform: translateX(4px);
+}
+
+.option-btn.selected {
+    background: rgba(255, 107, 107, 0.3);
+    border-color: #ff6b6b;
+}
+
+/* 输入容器 */
+.input-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+#user-input {
+    flex: 1;
+    padding: 15px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+#user-input:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+#user-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* 声音按钮 */
+.sound-btn {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.2), rgba(0, 200, 0, 0.1));
+    border: 1px solid rgba(0, 255, 0, 0.4);
+    border-radius: 10px;
+    padding: 12px 20px;
+    color: #00ff00;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0, 255, 0, 0.2);
+}
+
+.sound-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 200, 0, 0.2));
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 255, 0, 0.3);
+}
+
+/* 结果页面 */
+.result-content {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.file-header h2 {
+    color: #fff;
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+.file-border {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff6b6b, #ffbd2e, #ff6b6b, transparent);
+    margin: 25px 0;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.file-content {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    line-height: 2.2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.result-message {
+    margin-top: 35px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    line-height: 2;
+    padding: 0 10px;
+}
+
+/* 图片模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    max-width: 95%;
+    max-height: 90%;
+    animation: zoom-in 0.3s ease;
+}
+
+@keyframes zoom-in {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #ff6b6b;
+    transform: rotate(90deg);
+}
+
+/* 音乐按钮 */
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 
+        0 8px 25px rgba(255, 107, 107, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .intro-content {
+        padding-top: 40px;
+    }
+    
+    .terminal {
+        margin-bottom: 25px;
+    }
+    
+    .terminal-body {
+        padding: 20px;
+        min-height: 200px;
+    }
+    
+    .typing-text {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+    
+    .btn-primary {
+        padding: 14px 35px;
+        font-size: 15px;
+    }
+    
+    .game-content {
+        padding: 20px;
+        border-radius: 16px;
+    }
+    
+    .station-title {
+        font-size: 18px;
+    }
+    
+    .station-icon {
+        font-size: 28px;
+    }
+    
+    .dialog-box {
+        padding: 18px;
+        border-radius: 12px;
+    }
+    
+    .dialog-content {
+        font-size: 15px;
+    }
+    
+    .option-btn {
+        padding: 14px 18px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+    
+    #user-input {
+        padding: 13px 15px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+    
+    .input-container {
+        gap: 10px;
+    }
+    
+    .file-content {
+        padding: 20px;
+        font-size: 14px;
+    }
+    
+    .result-message {
+        font-size: 14px;
+        padding: 0 5px;
+    }
+    
+    .music-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .close-modal {
+        top: -40px;
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 360px) {
+    .game-content {
+        padding: 15px;
+    }
+    
+    .terminal-body {
+        padding: 15px;
+    }
+    
+    .typing-text {
+        font-size: 12px;
+    }
+    
+    .option-btn {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}

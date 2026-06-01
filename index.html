@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>童年时光机 · 六一限定穿越游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 开场动画 -->
+        <div id="intro-screen" class="screen active">
+            <div class="intro-content">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">时光机系统 v1.0</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="typing-text" id="typing-intro"></div>
+                    </div>
+                </div>
+                <button id="start-btn" class="btn-primary hidden">准备好了吗？我们出发！🚀</button>
+            </div>
+        </div>
+
+        <!-- 主游戏区域 -->
+        <div id="game-screen" class="screen">
+            <!-- 导航栏 -->
+            <div class="nav-bar">
+                <div class="nav-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text">第 <span id="current-station">1</span> / 5 站</span>
+                </div>
+            </div>
+
+            <!-- 游戏内容 -->
+            <div class="game-content">
+                <div class="station-header" id="station-header">
+                    <span class="station-icon">🕹️</span>
+                    <span class="station-title" id="station-title">第1站：时光坐标</span>
+                </div>
+                
+                <div class="dialog-box" id="dialog-box">
+                    <div class="dialog-content" id="dialog-content"></div>
+                </div>
+
+                <div class="options-container" id="options-container"></div>
+
+                <div class="input-container" id="input-container">
+                    <input type="text" id="user-input" placeholder="输入你的答案..." />
+                    <button id="submit-btn" class="btn-primary">发送</button>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <!-- 档案页面 -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="file-header">
+                    <h2>📂 时空管理局 · 机密档案</h2>
+                    <div class="file-border"></div>
+                </div>
+                <div class="file-content" id="file-content"></div>
+                <div class="file-border"></div>
+                <div class="result-message" id="result-message"></div>
+                <button id="restart-btn" class="btn-primary">再玩一次</button>
+            </div>
+        </div>
+
+        <!-- 图片展示区 -->
+        <div id="image-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal" id="close-modal">&times;</span>
+                <img id="modal-image" src="" alt="回忆图片">
+            </div>
+        </div>
+    </div>
+
+    <button id="music-toggle" class="music-btn" style="display: none;">🔊 背景音乐</button>
+
+    <script src="game.js"></script>
+</body>
+</html>
